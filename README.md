@@ -1,4 +1,4 @@
-﻿# Atveyn Timetable Presets
+# Atveyn Timetable Presets
 
 Community-shared timetable presets for [**Atveyn**](https://github.com/simplyyrosan/Atveyn) — containing **only subjects and class timings** (zero attendance logs or personal data).
 

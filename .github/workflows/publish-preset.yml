@@ -1,4 +1,4 @@
-﻿name: Auto-Publish Timetable Preset
+name: Auto-Publish Timetable Preset
 
 on:
   issues:
