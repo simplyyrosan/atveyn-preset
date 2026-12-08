@@ -1,0 +1,157 @@
+﻿name: Auto-Publish Timetable Preset
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    if: contains(github.event.issue.labels.*.name, 'preset-submission') || startsWith(github.event.issue.title, '[Preset]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate and publish preset
+        id: validate
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+
+            const body = context.payload.issue.body || '';
+            const match = body.match(/```json\s*([\s\S]*?)\s*```/i);
+            if (!match) {
+              core.setFailed('No ```json code block found in issue body.');
+              return;
+            }
+
+            let raw;
+            try {
+              raw = JSON.parse(match[1]);
+            } catch (e) {
+              core.setFailed('Invalid JSON: ' + e.message);
+              return;
+            }
+
+            if (!Array.isArray(raw.subjects) || raw.subjects.length === 0) {
+              core.setFailed('Preset must contain at least one subject.');
+              return;
+            }
+            if (!Array.isArray(raw.timetableEntries) || raw.timetableEntries.length === 0) {
+              core.setFailed('Preset must contain at least one timetable entry.');
+              return;
+            }
+
+            const name = String(raw.name || context.payload.issue.title.replace(/^\[Preset\]\s*/i, '')).trim().slice(0, 80);
+            const institution = String(raw.institution || 'Community').trim().slice(0, 80);
+            const semester = String(raw.semester || 'General').trim().slice(0, 60);
+            const author = String(raw.author || context.payload.issue.user.login || 'community').trim().slice(0, 40);
+
+            let slug = `${institution}-${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+            if (!slug) slug = `preset-${Date.now()}`;
+
+            const timeRegex = /^([01]\d|2[0-3]):[0-5]\d$/;
+            const subjects = raw.subjects.map((s, idx) => ({
+              id: Number.isInteger(s.id) ? s.id : (idx + 1),
+              name: String(s.name || 'Subject').trim().slice(0, 80),
+              code: String(s.code || '').trim().slice(0, 20),
+              colorHex: /^#[0-9A-Fa-f]{6}$/.test(String(s.colorHex || '')) ? s.colorHex : '#7059FE',
+              targetThreshold: Number(s.targetThreshold) >= 1 && Number(s.targetThreshold) <= 100 ? Number(s.targetThreshold) : 75.0
+            }));
+
+            const subjectIds = new Set(subjects.map(s => s.id));
+            const entries = [];
+            for (const e of raw.timetableEntries) {
+              const sid = Number(e.subjectId);
+              const dow = Number(e.dayOfWeek);
+              const start = String(e.startTime || '').trim();
+              const end = String(e.endTime || '').trim();
+              if (!subjectIds.has(sid) || dow < 1 || dow > 7 || !timeRegex.test(start) || !timeRegex.test(end)) {
+                continue;
+              }
+              entries.push({
+                subjectId: sid,
+                dayOfWeek: dow,
+                startTime: start,
+                endTime: end,
+                room: String(e.room || '').trim().slice(0, 30)
+              });
+            }
+
+            if (entries.length === 0) {
+              core.setFailed('No valid timetable entries found.');
+              return;
+            }
+
+            const now = Date.now();
+            const cleanPreset = {
+              schemaVersion: 1,
+              type: 'atveyn-timetable-preset',
+              id: slug,
+              name,
+              institution,
+              semester,
+              author,
+              createdAt: now,
+              subjects,
+              timetableEntries: entries
+            };
+
+            const fileRel = `presets/${slug}.json`;
+            fs.mkdirSync('presets', { recursive: true });
+            fs.writeFileSync(fileRel, JSON.stringify(cleanPreset, null, 2) + '\n');
+
+            let index = { schemaVersion: 1, updatedAt: now, presets: [] };
+            if (fs.existsSync('index.json')) {
+              index = JSON.parse(fs.readFileSync('index.json', 'utf8'));
+            }
+            index.updatedAt = now;
+            index.presets = (index.presets || []).filter(p => p.id !== slug);
+            index.presets.unshift({
+              id: slug,
+              name,
+              institution,
+              semester,
+              author,
+              subjectCount: subjects.length,
+              slotCount: entries.length,
+              file: fileRel,
+              createdAt: now
+            });
+            fs.writeFileSync('index.json', JSON.stringify(index, null, 2) + '\n');
+
+            core.setOutput('slug', slug);
+            core.setOutput('name', name);
+
+      - name: Commit and push preset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.json presets/
+          git commit -m "feat(preset): publish ${{ steps.validate.outputs.slug }}"
+          git push
+
+      - name: Comment and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const slug = '${{ steps.validate.outputs.slug }}';
+            const name = '${{ steps.validate.outputs.name }}';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `✅ Preset **${name}** has been validated and published!\n\n🔗 Explore & Apply on Atveyn: https://simplyyrosan.github.io/Atveyn/#preset=${slug}`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });

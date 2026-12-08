@@ -1,0 +1,17 @@
+﻿{
+  "schemaVersion": 1,
+  "updatedAt": 1796748682000,
+  "presets": [
+    {
+      "id": "iter-3rd-sem-btech-25e1u2",
+      "name": "3rd Sem B.Tech (Sec 25E1U2)",
+      "institution": "Siksha 'O' Anusandhan (ITER)",
+      "semester": "3rd Semester B.Tech",
+      "author": "simplyyrosan",
+      "subjectCount": 7,
+      "slotCount": 21,
+      "file": "presets/iter-3rd-sem-btech-25e1u2.json",
+      "createdAt": 1796748682000
+    }
+  ]
+}

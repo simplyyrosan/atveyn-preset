@@ -1,0 +1,42 @@
+﻿{
+  "schemaVersion": 1,
+  "type": "atveyn-timetable-preset",
+  "id": "iter-3rd-sem-btech-25e1u2",
+  "name": "3rd Sem B.Tech (Sec 25E1U2)",
+  "institution": "Siksha 'O' Anusandhan (ITER)",
+  "semester": "3rd Semester B.Tech",
+  "author": "simplyyrosan",
+  "createdAt": 1796748682000,
+  "subjects": [
+    { "id": 1, "name": "Probability and Statistics", "code": "PS", "colorHex": "#7059FE", "targetThreshold": 75.0 },
+    { "id": 2, "name": "Introduction to Microeconomics", "code": "IM", "colorHex": "#06B6D4", "targetThreshold": 75.0 },
+    { "id": 3, "name": "Physics of Semiconductor Devices", "code": "PSD", "colorHex": "#10B981", "targetThreshold": 75.0 },
+    { "id": 4, "name": "Complex Analysis", "code": "CA", "colorHex": "#F59E0B", "targetThreshold": 75.0 },
+    { "id": 5, "name": "Circuit Theory", "code": "CT", "colorHex": "#EC4899", "targetThreshold": 75.0 },
+    { "id": 6, "name": "Scientific Computing with Python 1", "code": "SCWP 1", "colorHex": "#8B5CF6", "targetThreshold": 75.0 },
+    { "id": 7, "name": "Electronics Circuit Analysis Practice", "code": "ECAP", "colorHex": "#3B82F6", "targetThreshold": 75.0 }
+  ],
+  "timetableEntries": [
+    { "subjectId": 5, "dayOfWeek": 1, "startTime": "13:50", "endTime": "15:50", "room": "E-009" },
+    { "subjectId": 7, "dayOfWeek": 1, "startTime": "15:50", "endTime": "16:50", "room": "E-301" },
+    { "subjectId": 6, "dayOfWeek": 1, "startTime": "16:50", "endTime": "18:50", "room": "E-301" },
+    { "subjectId": 2, "dayOfWeek": 2, "startTime": "13:50", "endTime": "14:50", "room": "E-222" },
+    { "subjectId": 5, "dayOfWeek": 2, "startTime": "14:50", "endTime": "16:50", "room": "E-222" },
+    { "subjectId": 4, "dayOfWeek": 2, "startTime": "16:50", "endTime": "17:50", "room": "E-222" },
+    { "subjectId": 1, "dayOfWeek": 2, "startTime": "17:50", "endTime": "18:50", "room": "E-222" },
+    { "subjectId": 3, "dayOfWeek": 3, "startTime": "13:50", "endTime": "14:50", "room": "E-222" },
+    { "subjectId": 2, "dayOfWeek": 3, "startTime": "14:50", "endTime": "15:50", "room": "E-222" },
+    { "subjectId": 1, "dayOfWeek": 3, "startTime": "15:50", "endTime": "17:50", "room": "E-222" },
+    { "subjectId": 6, "dayOfWeek": 4, "startTime": "08:00", "endTime": "10:00", "room": "E-301" },
+    { "subjectId": 3, "dayOfWeek": 4, "startTime": "10:00", "endTime": "12:00", "room": "E-301" },
+    { "subjectId": 7, "dayOfWeek": 4, "startTime": "12:00", "endTime": "13:00", "room": "E-301" },
+    { "subjectId": 3, "dayOfWeek": 5, "startTime": "08:00", "endTime": "10:00", "room": "E-301" },
+    { "subjectId": 6, "dayOfWeek": 5, "startTime": "10:00", "endTime": "12:00", "room": "E-301" },
+    { "subjectId": 7, "dayOfWeek": 5, "startTime": "12:00", "endTime": "13:00", "room": "E-301" },
+    { "subjectId": 4, "dayOfWeek": 6, "startTime": "08:00", "endTime": "09:00", "room": "E-222" },
+    { "subjectId": 1, "dayOfWeek": 6, "startTime": "09:00", "endTime": "10:00", "room": "E-222" },
+    { "subjectId": 2, "dayOfWeek": 6, "startTime": "10:00", "endTime": "11:00", "room": "E-222" },
+    { "subjectId": 3, "dayOfWeek": 6, "startTime": "11:00", "endTime": "12:00", "room": "E-222" },
+    { "subjectId": 5, "dayOfWeek": 6, "startTime": "12:00", "endTime": "13:00", "room": "E-222" }
+  ]
+}
