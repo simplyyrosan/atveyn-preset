@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "type": "atveyn-timetable-preset",
+  "id": "soa-iter-25e1o3",
+  "name": "25E1O3",
+  "institution": "SOA ITER",
+  "semester": "3rd",
+  "author": "simplyrosan",
+  "createdAt": 1796831587347,
+  "subjects": [
+    {
+      "id": 50,
+      "name": "AD 1",
+      "code": "CSE 2631",
+      "colorHex": "#6366F1",
+      "targetThreshold": 75
+    },
+    {
+      "id": 51,
+      "name": "PS",
+      "code": "MTH 2002",
+      "colorHex": "#06B6D4",
+      "targetThreshold": 75
+    },
+    {
+      "id": 52,
+      "name": "IES",
+      "code": "CHM 2041",
+      "colorHex": "#10B981",
+      "targetThreshold": 75
+    },
+    {
+      "id": 53,
+      "name": "ITD",
+      "code": "GET 1433",
+      "colorHex": "#F59E0B",
+      "targetThreshold": 75
+    },
+    {
+      "id": 54,
+      "name": "MLW1",
+      "code": "CSE 2793",
+      "colorHex": "#EC4899",
+      "targetThreshold": 75
+    },
+    {
+      "id": 56,
+      "name": "AI 1",
+      "code": "MTH 2787",
+      "colorHex": "#3B82F6",
+      "targetThreshold": 75
+    },
+    {
+      "id": 57,
+      "name": "MCSD",
+      "code": "CSE 2221",
+      "colorHex": "#14B8A6",
+      "targetThreshold": 75
+    }
+  ],
+  "timetableEntries": [
+    {
+      "subjectId": 50,
+      "dayOfWeek": 1,
+      "startTime": "08:00",
+      "endTime": "09:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 51,
+      "dayOfWeek": 1,
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 51,
+      "dayOfWeek": 1,
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 52,
+      "dayOfWeek": 1,
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 53,
+      "dayOfWeek": 1,
+      "startTime": "12:00",
+      "endTime": "13:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 54,
+      "dayOfWeek": 2,
+      "startTime": "08:00",
+      "endTime": "11:00",
+      "room": "E-309"
+    },
+    {
+      "subjectId": 51,
+      "dayOfWeek": 3,
+      "startTime": "08:00",
+      "endTime": "09:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 51,
+      "dayOfWeek": 3,
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 56,
+      "dayOfWeek": 3,
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 50,
+      "dayOfWeek": 3,
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 53,
+      "dayOfWeek": 3,
+      "startTime": "12:00",
+      "endTime": "13:00",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 50,
+      "dayOfWeek": 4,
+      "startTime": "13:50",
+      "endTime": "14:50",
+      "room": "C-230"
+    },
+    {
+      "subjectId": 57,
+      "dayOfWeek": 4,
+      "startTime": "14:50",
+      "endTime": "16:50",
+      "room": "C-230"
+    },
+    {
+      "subjectId": 54,
+      "dayOfWeek": 4,
+      "startTime": "16:50",
+      "endTime": "18:50",
+      "room": "C-230"
+    },
+    {
+      "subjectId": 57,
+      "dayOfWeek": 5,
+      "startTime": "13:50",
+      "endTime": "15:50",
+      "room": "C-230"
+    },
+    {
+      "subjectId": 54,
+      "dayOfWeek": 5,
+      "startTime": "15:50",
+      "endTime": "18:50",
+      "room": "C-230"
+    },
+    {
+      "subjectId": 56,
+      "dayOfWeek": 6,
+      "startTime": "13:50",
+      "endTime": "14:50",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 52,
+      "dayOfWeek": 6,
+      "startTime": "14:50",
+      "endTime": "15:50",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 57,
+      "dayOfWeek": 6,
+      "startTime": "15:50",
+      "endTime": "16:50",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 57,
+      "dayOfWeek": 6,
+      "startTime": "16:50",
+      "endTime": "17:50",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 53,
+      "dayOfWeek": 6,
+      "startTime": "17:50",
+      "endTime": "18:50",
+      "room": "E-224"
+    },
+    {
+      "subjectId": 50,
+      "dayOfWeek": 2,
+      "startTime": "11:00",
+      "endTime": "13:00",
+      "room": "E-309"
+    }
+  ]
+}

@@ -1,7 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedAt": 1796748682000,
+  "updatedAt": 1796831587347,
   "presets": [
+    {
+      "id": "soa-iter-25e1o3",
+      "name": "25E1O3",
+      "institution": "SOA ITER",
+      "semester": "3rd",
+      "author": "simplyrosan",
+      "subjectCount": 7,
+      "slotCount": 22,
+      "file": "presets/soa-iter-25e1o3.json",
+      "createdAt": 1796831587347
+    },
     {
       "id": "iter-3rd-sem-btech-25e1u2",
       "name": "3rd Sem B.Tech (Sec 25E1U2)",
