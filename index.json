@@ -1,7 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedAt": 1796831587347,
+  "updatedAt": 1797025968790,
   "presets": [
+    {
+      "id": "iter-test",
+      "name": "Test",
+      "institution": "Iter",
+      "semester": "3rd",
+      "author": "community",
+      "subjectCount": 9,
+      "slotCount": 20,
+      "file": "presets/iter-test.json",
+      "createdAt": 1797025968790
+    },
     {
       "id": "soa-iter-25e1o3",
       "name": "25E1O3",

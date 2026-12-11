@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "type": "atveyn-timetable-preset",
+  "id": "iter-test",
+  "name": "Test",
+  "institution": "Iter",
+  "semester": "3rd",
+  "author": "community",
+  "createdAt": 1797025968790,
+  "subjects": [
+    {
+      "id": 58,
+      "name": "CALC B",
+      "code": "CALC B",
+      "colorHex": "#7059FE",
+      "targetThreshold": 75
+    },
+    {
+      "id": 59,
+      "name": "IGT",
+      "code": "IGT",
+      "colorHex": "#06B6D4",
+      "targetThreshold": 75
+    },
+    {
+      "id": 60,
+      "name": "IKS",
+      "code": "IKS",
+      "colorHex": "#10B981",
+      "targetThreshold": 75
+    },
+    {
+      "id": 61,
+      "name": "ITW",
+      "code": "ITW",
+      "colorHex": "#F59E0B",
+      "targetThreshold": 75
+    },
+    {
+      "id": 62,
+      "name": "UPEM",
+      "code": "UPEM",
+      "colorHex": "#EC4899",
+      "targetThreshold": 75
+    },
+    {
+      "id": 63,
+      "name": "DSA UPEM",
+      "code": "DSA UPEM",
+      "colorHex": "#8B5CF6",
+      "targetThreshold": 75
+    },
+    {
+      "id": 64,
+      "name": "UPEM LAB",
+      "code": "UPEM LAB",
+      "colorHex": "#3B82F6",
+      "targetThreshold": 75
+    },
+    {
+      "id": 65,
+      "name": "DSA LAB",
+      "code": "DSA LAB",
+      "colorHex": "#14B8A6",
+      "targetThreshold": 75
+    },
+    {
+      "id": 66,
+      "name": "DSA",
+      "code": "DSA",
+      "colorHex": "#F97316",
+      "targetThreshold": 75
+    }
+  ],
+  "timetableEntries": [
+    {
+      "subjectId": 58,
+      "dayOfWeek": 1,
+      "startTime": "14:00",
+      "endTime": "15:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 59,
+      "dayOfWeek": 1,
+      "startTime": "15:00",
+      "endTime": "16:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 60,
+      "dayOfWeek": 1,
+      "startTime": "16:00",
+      "endTime": "17:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 61,
+      "dayOfWeek": 1,
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 59,
+      "dayOfWeek": 2,
+      "startTime": "09:00",
+      "endTime": "10:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 58,
+      "dayOfWeek": 2,
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 61,
+      "dayOfWeek": 2,
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 62,
+      "dayOfWeek": 2,
+      "startTime": "12:00",
+      "endTime": "13:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 60,
+      "dayOfWeek": 3,
+      "startTime": "13:00",
+      "endTime": "15:00",
+      "room": "SC-306"
+    },
+    {
+      "subjectId": 63,
+      "dayOfWeek": 3,
+      "startTime": "15:00",
+      "endTime": "17:00",
+      "room": "SC-306"
+    },
+    {
+      "subjectId": 64,
+      "dayOfWeek": 4,
+      "startTime": "08:00",
+      "endTime": "11:00",
+      "room": "E-014"
+    },
+    {
+      "subjectId": 65,
+      "dayOfWeek": 4,
+      "startTime": "11:00",
+      "endTime": "13:00",
+      "room": "SC-301"
+    },
+    {
+      "subjectId": 66,
+      "dayOfWeek": 5,
+      "startTime": "08:00",
+      "endTime": "10:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 61,
+      "dayOfWeek": 5,
+      "startTime": "10:00",
+      "endTime": "11:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 59,
+      "dayOfWeek": 5,
+      "startTime": "11:00",
+      "endTime": "12:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 58,
+      "dayOfWeek": 5,
+      "startTime": "12:00",
+      "endTime": "13:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 66,
+      "dayOfWeek": 6,
+      "startTime": "13:00",
+      "endTime": "15:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 58,
+      "dayOfWeek": 6,
+      "startTime": "15:00",
+      "endTime": "16:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 59,
+      "dayOfWeek": 6,
+      "startTime": "16:00",
+      "endTime": "17:00",
+      "room": "SC 202"
+    },
+    {
+      "subjectId": 62,
+      "dayOfWeek": 6,
+      "startTime": "17:00",
+      "endTime": "18:00",
+      "room": "SC 202"
+    }
+  ]
+}
