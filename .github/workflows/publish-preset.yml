@@ -1,6 +1,8 @@
 name: Auto-Publish Timetable Preset
 
 on:
+  repository_dispatch:
+    types: [publish-preset]
   issues:
     types: [opened, labeled]
 
@@ -10,7 +12,7 @@ permissions:
 
 jobs:
   publish:
-    if: contains(github.event.issue.labels.*.name, 'preset-submission') || startsWith(github.event.issue.title, '[Preset]')
+    if: github.event_name == 'repository_dispatch' || contains(github.event.issue.labels.*.name, 'preset-submission') || startsWith(github.event.issue.title, '[Preset]')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,21 +24,27 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const path = require('path');
-
-            const body = context.payload.issue.body || '';
-            const match = body.match(/```json\s*([\s\S]*?)\s*```/i);
-            if (!match) {
-              core.setFailed('No ```json code block found in issue body.');
-              return;
-            }
 
             let raw;
-            try {
-              raw = JSON.parse(match[1]);
-            } catch (e) {
-              core.setFailed('Invalid JSON: ' + e.message);
-              return;
+            if (context.eventName === 'repository_dispatch') {
+              raw = context.payload.client_payload && context.payload.client_payload.preset;
+              if (!raw) {
+                core.setFailed('Missing client_payload.preset');
+                return;
+              }
+            } else {
+              const body = context.payload.issue.body || '';
+              const match = body.match(/```json\s*([\s\S]*?)\s*```/i);
+              if (!match) {
+                core.setFailed('No ```json code block found in issue body.');
+                return;
+              }
+              try {
+                raw = JSON.parse(match[1]);
+              } catch (e) {
+                core.setFailed('Invalid JSON: ' + e.message);
+                return;
+              }
             }
 
             if (!Array.isArray(raw.subjects) || raw.subjects.length === 0) {
@@ -48,10 +56,12 @@ jobs:
               return;
             }
 
-            const name = String(raw.name || context.payload.issue.title.replace(/^\[Preset\]\s*/i, '')).trim().slice(0, 80);
+            const fallbackTitle = context.payload.issue ? context.payload.issue.title.replace(/^\[Preset\]\s*/i, '') : 'Preset';
+            const fallbackUser = context.payload.issue ? context.payload.issue.user.login : 'community';
+            const name = String(raw.name || fallbackTitle).trim().slice(0, 80);
             const institution = String(raw.institution || 'Community').trim().slice(0, 80);
             const semester = String(raw.semester || 'General').trim().slice(0, 60);
-            const author = String(raw.author || context.payload.issue.user.login || 'community').trim().slice(0, 40);
+            const author = String(raw.author || fallbackUser).trim().slice(0, 40);
 
             let slug = `${institution}-${name}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
             if (!slug) slug = `preset-${Date.now()}`;
@@ -138,6 +148,7 @@ jobs:
           git push
 
       - name: Comment and close issue
+        if: github.event_name == 'issues'
         uses: actions/github-script@v7
         with:
           script: |
